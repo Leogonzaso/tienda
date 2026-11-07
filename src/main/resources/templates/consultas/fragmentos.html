@@ -69,7 +69,47 @@
             <div th:replace="~{consultas/fragmentos :: formConsulta('primary',#{consultas.derivadas},'/consultas/consultaDerivada')}"/>
             <div th:replace="~{consultas/fragmentos :: formConsulta('warning',#{consultas.jpql},'/consultas/consultaJPQL')}"/>
             <div th:replace="~{consultas/fragmentos :: formConsulta('success',#{consultas.sql},'/consultas/consultaSQL')}"/>
-            <div class='card'><p>Acá va su Práctica #2</p></div>
+
+            <!-- practica 2 -->
+
+            <div class="card p-2">
+
+                <div class="card-header bg-info text-white text-center">
+                    <h5>Consulta Existencias</h5>
+                </div>
+
+                <form method="post"
+                      th:action="@{/consultas/consultaExistencias}"
+                      class="was-validated">
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label>Existencias mínimas</label>
+
+                            <input type="number"
+                                   name="existencias"
+                                   class="form-control"
+                                   min="0"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer text-center">
+
+                        <button type="submit"
+                                class="btn btn-info text-white">
+                            Consultar Existencias
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- fin practica 2 -->
         </section>
 
         <div th:fragment='formConsulta(colorForm, textoForm, urlForm)'>

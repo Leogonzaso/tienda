@@ -58,4 +58,15 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         return "/consultas/listado";
     }
+
+    //practica 2
+    @PostMapping("/consultaExistencias")
+    public String consultaExistencias(
+            @RequestParam Integer existencias,
+            Model model) {
+        var productos = productoService
+                .consultaExistenciasMayor(existencias);
+        model.addAttribute("productos", productos);
+        return "/consultas/listado";
+    }
 }

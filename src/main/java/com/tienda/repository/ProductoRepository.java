@@ -8,7 +8,6 @@ package com.tienda.repository;
  *
  * @author allam
  */
-
 import com.tienda.domain.Producto;
 import java.math.BigDecimal;
 import java.util.List;
@@ -30,4 +29,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query(nativeQuery = true,
             value = "SELECT * FROM producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER BY p.precio ASC")
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup);
+
+    //Practica 2 buscar productos con una cantidad menor a un valor seleccionado
+    @Query(value = "SELECT p FROM Producto p WHERE p.existencias >= :existencias ORDER BY p.existencias ASC")
+    public List<Producto> consultaExistenciasMayor(Integer existencias);
 }
